@@ -1,0 +1,26 @@
+# Secrets: real passwords live in .env, which is never committed
+.env
+
+# Python virtual environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Jupyter autosaves
+.ipynb_checkpoints/
+
+# Data: raw downloads and processed outputs stay local.
+# The "!" lines keep the empty folder in Git via a .gitkeep file.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Editor / OS clutter
+.vscode/
+.DS_Store
+Thumbs.db

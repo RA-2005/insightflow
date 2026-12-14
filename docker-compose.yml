@@ -1,0 +1,18 @@
+# One service: PostgreSQL 16. Start with "docker compose up -d".
+services:
+  db:
+    image: postgres:16
+    container_name: insightflow-db
+    env_file: .env                 # reads POSTGRES_USER / PASSWORD / DB
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"   # laptop port : container port
+    volumes:
+      - pgdata:/var/lib/postgresql/data # keeps data when the container restarts
+    healthcheck:                   # Docker marks the DB "healthy" once it accepts connections
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
