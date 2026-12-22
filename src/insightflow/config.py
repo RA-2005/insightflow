@@ -15,6 +15,13 @@ DATA_PROCESSED = ROOT / "data" / "processed"
 
 RAW_CSV = DATA_RAW / os.getenv("RAW_CSV", "WA_Fn-UseC_-HR-Employee-Attrition.csv")
 SAMPLE_CSV = DATA_SAMPLE / "hr_attrition_sample.csv"
+EMPLOYEES_CLEAN_CSV = DATA_PROCESSED / "employees_clean.csv"
+HOLIDAYS_CLEAN_CSV = DATA_PROCESSED / "holidays_clean.csv"
+
+# Which public holidays to fetch from the Nager.Date API.
+# The HR file has no dates or country, so these are our assumption, not a fact in the data.
+HOLIDAY_COUNTRY = os.getenv("HOLIDAY_COUNTRY", "US")
+HOLIDAY_YEAR = int(os.getenv("HOLIDAY_YEAR", "2026"))
 
 
 def database_url() -> str:

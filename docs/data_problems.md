@@ -21,3 +21,17 @@ Evidence for each row is in `notebooks/01_eda.ipynb` (section number in brackets
 **Honest note for the README and interviews:** this dataset is synthetic (created by IBM data
 scientists) and already fairly clean. The real cleaning work is structural (types, codes,
 labels, bands) plus validation that would catch bad data in future loads.
+
+## Rules added in Phase 1
+
+The current file triggers none of the first five. They are there for messier future files.
+
+| Problem | Rule (`src/insightflow/clean.py`) |
+|---|---|
+| Spaces around text, empty text | Trim; empty becomes missing |
+| Number stored as text ("5,993") or unreadable ("abc") | Remove commas; unreadable becomes missing, with a warning |
+| Missing category | "Unknown" |
+| Category spelling variants ("SALES") | One correct spelling; unrecognised values are left for Phase 2 validation to reject |
+| Missing `employee_number` or `attrition`; repeated `employee_number` | Drop the row and count it (keep the first of a repeat) |
+| Other missing numbers | Leave missing rather than guess; their label or band becomes "Unknown" |
+| Holiday not nationwide or not public; two holidays on one date | Drop and count it |
