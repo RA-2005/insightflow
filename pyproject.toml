@@ -14,6 +14,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-ra"   # say why a test was skipped
 
 [tool.ruff]
 line-length = 100
