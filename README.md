@@ -3,7 +3,7 @@
 End-to-end HR attrition analytics pipeline: CSV + REST API ingestion → cleaning →
 validation → PostgreSQL star schema → hand-written SQL analysis → Power BI dashboard.
 
-**Status:** In progress (Phase 0: setup and EDA).
+**Status:** In progress (Phase 1 done: ingestion and cleaning).
 
 **Dataset:** [IBM HR Analytics Employee Attrition & Performance](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset) (Kaggle).
 The full file is not committed; `data/sample/` holds a 300-row stratified sample.
@@ -25,5 +25,14 @@ Download the CSV from Kaggle into `data/raw/`, then:
 python -m insightflow.make_sample    # writes data/sample/hr_attrition_sample.csv
 pytest                               # run tests
 ```
+
+Fetch the holidays and clean the data (add `--sample` to use the 300-row sample):
+
+```powershell
+python -m insightflow.ingest         # reads the CSV, fetches and caches the holidays
+python -m insightflow.clean          # writes data/processed/*.csv and prints a drop report
+```
+
+How the code works: `docs/phase1_walkthrough.md`.
 
 Open `notebooks/01_eda.ipynb` and run all cells. Data problems: `docs/data_problems.md`.
